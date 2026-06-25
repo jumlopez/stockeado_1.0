@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockeado - Sistema de Gestión de Inventario</title>
+    <link rel="icon" href="Generate _Modern corporate logo design for _STOCKEADO_ inventory management system, clean typography, geometric shapes suggesting boxes and organization, color palette of deep blue and orange, professional tech c (1).jpg" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #2c3e50;
+            color: white;
+            padding: 0 30px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .system-info {
+            font-size: 12px;
+            color: #bdc3c7;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            padding: 0 30px;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        .nav-item.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .main-content {
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .page-header h1 {
+            font-size: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        .content-panel {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .panel-header {
+            padding: 15px 25px;
+            border-bottom: 1px solid #ecf0f1;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-body {
+            padding: 25px;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            font-size: 13px;
+            transition: border 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group input:disabled {
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            padding-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            font-size: 13px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: #f8f9fa;
+        }
+
+        .data-table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            font-size: 13px;
+            color: #2c3e50;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-low {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-card h3 {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 1024px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="logo">STOCKEADO</div>
+            <div class="system-info">Sistema de Gestión de Inventario v1.0</div>
+        </div>
+        <div class="topbar-right">
+            <span id="currentDateTime"></span>
+            <div class="user-info">
+                <div class="user-avatar">U</div>
+                <span id="userName">Usuario</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item active" onclick="showSection('entrada')">Entrada de Productos</div>
+        <div class="nav-item" onclick="showSection('consulta')">Consulta de Inventario</div>
+        <div class="nav-item" onclick="showSection('busqueda')">Búsqueda por Ubicación</div>
+    </div>
+
+    <div class="main-content">
+        <div id="entrada" class="form-section active">
+            <div class="page-header">
+                <h1>Ingresar Productos</h1>
+                <p>Registro de nuevos productos en el sistema de inventario</p>
+            </div>
+
+            <div class="alert alert-success" id="successAlert"></div>
+            <div class="alert alert-error" id="errorAlert"></div>
+
+            <div class="content-panel">
+                <div class="panel-header">
+                    Datos del Producto
+                </div>
+                <div class="panel-body">
+                    <form id="productForm" onsubmit="registerProduct(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Código de Barras <span class="required">*</span></label>
+                                <input type="text" id="barcode" placeholder="Escanear o ingresar código" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre del Producto <span class="required">*</span></label>
+                                <input type="text" id="name" placeholder="Nombre del producto" required>
+                            </div>
+                            <div class="form-group">
+                                <label>SKU</label>
+                                <input type="text" id="sku" placeholder="Código SKU interno">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Categoría <span class="required">*</span></label>
+                                <select id="category" required onchange="updateLocation()">
+                                    <option value="">Seleccione categoría</option>
+                                    <option value="Electrónica">Electrónica</option>
+                                    <option value="Alimentos">Alimentos</option>
+                                    <option value="Ropa">Ropa y Textiles</option>
+                                    <option value="Herramientas">Herramientas</option>
+                                    <option value="Muebles">Muebles</option>
+                                    <option value="Otros">Otros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Cantidad <span class="required">*</span></label>
+                                <input type="number" id="quantity" placeholder="0" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Unidad de Medida <span class="required">*</span></label>
+                                <select id="unit" required>
+                                    <option value="">Seleccione unidad</option>
+                                    <option value="UN">Unidad (UN)</option>
+                                    <option value="KG">Kilogramo (KG)</option>
+                                    <option value="LT">Litro (LT)</option>
+                                    <option value="MT">Metro (MT)</option>
+                                    <option value="CJ">Caja (CJ)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ubicación Asignada</label>
+                                <input type="text" id="location" placeholder="Asignación automática" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Proveedor</label>
+                                <input type="text" id="supplier" placeholder="Nombre del proveedor">
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha de Ingreso</label>
+                                <input type="date" id="entryDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Observaciones</label>
+                                <input type="text" id="notes" placeholder="Notas adicionales">
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-primary">Registrar Producto</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearForm()">Limpiar Formulario</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="consulta" class="form-section">
+            <div class="page-header">
+                <h1>Consulta de Inventario</h1>
+                <p>Visualización general del inventario almacenado</p>
+            </div>
+
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="content-panel">
+                <div class="panel-header">
+                    Listado de Productos
+                </div>
+                <div class="panel-body">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Buscar por código, nombre o categoría..." onkeyup="filterInventory(this.value)">
+                    </div>
+                    <div id="inventoryTable"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="busqueda" class="form-section">
+            <div class="page-header">
+                <h1>Búsqueda por Ubicación</h1>
+                <p>Consulta de productos según su ubicación en la bodega</p>
+            </div>
+
+            <div class="content-panel">
+                <div class="panel-header">
+                    Filtro de Búsqueda
+                </div>
+                <div class="panel-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Zona</label>
+                            <select id="searchZone" onchange="searchByLocation()">
+                                <option value="">Todas las zonas</option>
+                                <option value="A">Zona A - Electrónica</option>
+                                <option value="B">Zona B - Alimentos</option>
+                                <option value="C">Zona C - Ropa y Textiles</option>
+                                <option value="D">Zona D - Herramientas</option>
+                                <option value="E">Zona E - Muebles</option>
+                                <option value="F">Zona F - Otros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación Específica</label>
+                            <input type="text" id="searchLocation" placeholder="Ej: A-001" onkeyup="searchByLocation()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <div class="panel-header">
+                    Resultados de Búsqueda
+                </div>
+                <div class="panel-body">
+                    <div id="searchResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:8080/api/products";
+
+        let products = [];
+        let allProducts = [];
+        let editingProductId = null;
+
+        async function loadProducts() {
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                products = await response.json();
+
+                allProducts = [...products];
+
+                displayInventory();
+
+                displayStats();
+
+            } catch (error) {
+
+                console.error("Error cargando productos:", error);
+
+            }
+        }
+
+        function updateDateTime() {
+             const now = new Date();
+             const options = {
+                 year: 'numeric',
+                 month: '2-digit',
+                 day: '2-digit',
+                 hour: '2-digit',
+                 minute: '2-digit'
+             };
+             document.getElementById('currentDateTime').textContent =
+                 now.toLocaleDateString('es-CL', options);
+         }
+
+         function showSection(sectionName) {
+             document.querySelectorAll('.form-section').forEach(section => {
+                 section.classList.remove('active');
+             });
+             document.querySelectorAll('.nav-item').forEach(item => {
+                 item.classList.remove('active');
+             });
+
+             document.getElementById(sectionName).classList.add('active');
+             event.target.classList.add('active');
+
+             if (sectionName === 'consulta') {
+                 displayInventory();
+                 displayStats();
+             } else if (sectionName === 'busqueda') {
+                 searchByLocation();
+             }
+         }
+
+         function showSectionDirect(sectionName) {
+             document.querySelectorAll('.form-section').forEach(section => {
+                 section.classList.remove('active');
+             });
+             document.querySelectorAll('.nav-item').forEach(item => {
+                 item.classList.remove('active');
+             });
+
+             document.getElementById(sectionName).classList.add('active');
+
+             const navItems = document.querySelectorAll('.nav-item');
+             if (sectionName === 'entrada') {
+                 navItems[0].classList.add('active');
+             }
+             if (sectionName === 'consulta') {
+                 navItems[1].classList.add('active');
+             }
+             if (sectionName === 'busqueda') {
+                 navItems[2].classList.add('active');
+             }
+         }
+
+          function updateLocation() {
+              const category = document.getElementById('category').value;
+              if (category) {
+                  const zones = {
+                      'Electrónica': 'A',
+                      'Alimentos': 'B',
+                      'Ropa': 'C',
+                      'Herramientas': 'D',
+                      'Muebles': 'E',
+                      'Otros': 'F'
+                  };
+                  const zone = zones[category] || 'F';
+                  // calcular siguiente posición disponible en la zona a partir de los productos cargados
+                  const next = getNextLocationNumber(zone);
+                  const loc = `${zone}-${String(next).padStart(3, '0')}`;
+                  document.getElementById('location').value = loc;
+              }
+          }
+
+          function assignLocation(category) {
+              const zones = {
+                  'Electrónica': 'A',
+                  'Alimentos': 'B',
+                  'Ropa': 'C',
+                  'Herramientas': 'D',
+                  'Muebles': 'E',
+                  'Otros': 'F'
+              };
+              const zone = zones[category] || 'F';
+              const next = getNextLocationNumber(zone);
+              return `${zone}-${String(next).padStart(3, '0')}`;
+          }
+
+          function getNextLocationNumber(zone) {
+              if (!products || products.length === 0) return 1;
+              const nums = products
+                  .map(p => (p.location || '').toString())
+                  .filter(loc => loc.startsWith(zone + '-'))
+                  .map(loc => {
+                      const parts = loc.split('-');
+                      const n = parseInt(parts[1], 10);
+                      return Number.isFinite(n) ? n : 0;
+                  });
+              const max = nums.length ? Math.max(...nums) : 0;
+              return max + 1;
+          }
+
+          async function registerProduct(event) {
+              event.preventDefault();
+
+              const product = {
+                  barcode: document.getElementById('barcode').value,
+                  name: document.getElementById('name').value,
+                  sku: document.getElementById('sku').value || 'N/A',
+                  category: document.getElementById('category').value,
+                  quantity: parseInt(document.getElementById('quantity').value),
+                  unit: document.getElementById('unit').value,
+                  location: document.getElementById('location').value,
+                  supplier: document.getElementById('supplier').value || 'N/A',
+                  entryDate: document.getElementById('entryDate').value,
+                  notes: document.getElementById('notes').value || 'Sin observaciones'
+              };
+
+              try {
+                  const isEditing = editingProductId !== null;
+                  const url = isEditing ? `${API_URL}/${editingProductId}` : API_URL;
+                  const method = isEditing ? "PUT" : "POST";
+
+                  const response = await fetch(url, {
+                      method: method,
+                      headers: {
+                          "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify(product)
+                  });
+
+                  if (!response.ok) {
+                      throw new Error("Error registrando producto");
+                  }
+
+                  const savedProduct = await response.json();
+
+                  const successAlert = document.getElementById('successAlert');
+                  successAlert.textContent =
+                      isEditing
+                          ? `✓ Producto "${savedProduct.name}" actualizado exitosamente`
+                          : `✓ Producto "${savedProduct.name}" registrado exitosamente`;
+                  successAlert.style.display = 'block';
+
+                  setTimeout(() => {
+                      successAlert.style.display = 'none';
+                  }, 5000);
+
+                  clearForm();
+                  editingProductId = null;
+                  await loadProducts();
+
+              } catch (error) {
+                  console.error(error);
+                  const errorAlert = document.getElementById('errorAlert');
+                  errorAlert.textContent = "Error conectando con el servidor";
+                  errorAlert.style.display = 'block';
+              }
+          }
+
+          async function deleteProduct(id) {
+              const confirmDelete = confirm(
+                  "¿Deseas eliminar este producto?"
+              );
+
+              if (!confirmDelete) {
+                  return;
+              }
+
+              try {
+                  const response = await fetch(
+                      `${API_URL}/${id}`,
+                      {
+                          method: "DELETE"
+                      }
+                  );
+
+                  if (!response.ok) {
+                      throw new Error("Error eliminando producto");
+                  }
+
+                  await loadProducts();
+
+              } catch (error) {
+                  console.error(error);
+                  alert("Error eliminando producto");
+              }
+          }
+
+          function editProduct(id) {
+              const product = products.find(p => p.id == id);
+              if (!product) {
+                  return;
+              }
+
+              editingProductId = id;
+
+              document.getElementById('barcode').value = product.barcode;
+              document.getElementById('name').value = product.name;
+              document.getElementById('sku').value = product.sku;
+              document.getElementById('category').value = product.category;
+              document.getElementById('quantity').value = product.quantity;
+              document.getElementById('unit').value = product.unit;
+              document.getElementById('location').value = product.location;
+              document.getElementById('supplier').value = product.supplier;
+              document.getElementById('entryDate').value = product.entryDate;
+              document.getElementById('notes').value = product.notes;
+
+              showSectionDirect('entrada');
+              window.scrollTo({
+                  top: 0,
+                  behavior: 'smooth'
+              });
+          }
+
+         function clearForm() {
+             document.getElementById('productForm').reset();
+             document.getElementById('location').value = '';
+             const today = new Date().toISOString().split('T')[0];
+             document.getElementById('entryDate').value = today;
+         }
+
+         function displayStats() {
+             const statsGrid = document.getElementById('statsGrid');
+
+             if (products.length === 0) {
+                 statsGrid.innerHTML = '';
+                 return;
+             }
+
+             const totalProducts = products.reduce((sum, p) => sum + p.quantity, 0);
+             const totalTypes = products.length;
+             const categories = [...new Set(products.map(p => p.category))].length;
+             const locations = [...new Set(products.map(p => p.location))].length;
+
+             statsGrid.innerHTML = `
+                 <div class="stat-card">
+                     <h3>Total Unidades</h3>
+                     <div class="value">${totalProducts}</div>
+                 </div>
+                 <div class="stat-card">
+                     <h3>Tipos de Productos</h3>
+                     <div class="value">${totalTypes}</div>
+                 </div>
+                 <div class="stat-card">
+                     <h3>Categorías</h3>
+                     <div class="value">${categories}</div>
+                 </div>
+                 <div class="stat-card">
+                     <h3>Ubicaciones</h3>
+                     <div class="value">${locations}</div>
+                 </div>
+             `;
+         }
+
+         function displayInventory() {
+             const tableDiv = document.getElementById('inventoryTable');
+
+             if (allProducts.length === 0) {
+                 tableDiv.innerHTML = `
+                     <div class="empty-state">
+                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                         </svg>
+                         <p>No hay productos registrados en el inventario</p>
+                     </div>
+                 `;
+                 return;
+             }
+
+             tableDiv.innerHTML = `
+                 <table class="data-table">
+                     <thead>
+                         <tr>
+                             <th>Código</th>
+                             <th>Producto</th>
+                             <th>Categoría</th>
+                             <th>Cantidad</th>
+                             <th>Unidad</th>
+                             <th>Ubicación</th>
+                             <th>Proveedor</th>
+                             <th>Fecha Ingreso</th>
+                             <th>Estado</th>
+                             <th>Acciones</th>
+                         </tr>
+                     </thead>
+                     <tbody>
+                         ${allProducts.map(p => `
+                             <tr>
+                                 <td>${p.barcode}</td>
+                                 <td><strong>${p.name}</strong></td>
+                                 <td>${p.category}</td>
+                                 <td>${p.quantity}</td>
+                                 <td>${p.unit}</td>
+                                 <td><strong>${p.location}</strong></td>
+                                 <td>${p.supplier}</td>
+                                 <td>${p.entryDate}</td>
+                                 <td><span class="status-badge status-active">ACTIVO</span></td>
+                                 <td>
+                                     <button onclick="editProduct(${p.id})">
+                                         Editar
+                                     </button>
+                                     <button onclick="deleteProduct(${p.id})">
+                                         Eliminar
+                                     </button>
+                                 </td>
+                             </tr>
+                         `).join('')}
+                     </tbody>
+                 </table>
+             `;
+         }
+
+         function filterInventory(searchTerm) {
+             const term = searchTerm.toLowerCase();
+             allProducts = products.filter(p =>
+                 p.barcode.toLowerCase().includes(term) ||
+                 p.name.toLowerCase().includes(term) ||
+                 p.category.toLowerCase().includes(term) ||
+                 p.location.toLowerCase().includes(term)
+             );
+             displayInventory();
+         }
+
+         function searchByLocation() {
+             const zone = document.getElementById('searchZone').value;
+             const location = document.getElementById('searchLocation').value.toUpperCase();
+             const resultsDiv = document.getElementById('searchResults');
+
+             let filtered = products;
+
+             if (zone) {
+                 filtered = filtered.filter(p => p.location.startsWith(zone));
+             }
+
+             if (location) {
+                 filtered = filtered.filter(p => p.location.includes(location));
+             }
+
+             if (filtered.length === 0) {
+                 resultsDiv.innerHTML = `
+                     <div class="empty-state">
+                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                         </svg>
+                         <p>No se encontraron productos en esta ubicación</p>
+                     </div>
+                 `;
+                 return;
+             }
+
+             resultsDiv.innerHTML = `
+                 <table class="data-table">
+                     <thead>
+                         <tr>
+                             <th>Ubicación</th>
+                             <th>Código</th>
+                             <th>Producto</th>
+                             <th>Categoría</th>
+                             <th>Cantidad</th>
+                             <th>Unidad</th>
+                             <th>Observaciones</th>
+                         </tr>
+                     </thead>
+                     <tbody>
+                         ${filtered.map(p => `
+                             <tr>
+                                 <td><strong>${p.location}</strong></td>
+                                 <td>${p.barcode}</td>
+                                 <td>${p.name}</td>
+                                 <td>${p.category}</td>
+                                 <td>${p.quantity}</td>
+                                 <td>${p.unit}</td>
+                                 <td>${p.notes}</td>
+                             </tr>
+                         `).join('')}
+                     </tbody>
+                 </table>
+             `;
+         }
+
+         // Inicialización
+         updateDateTime();
+         setInterval(updateDateTime, 60000);
+
+         const today = new Date().toISOString().split('T')[0];
+         document.getElementById('entryDate').value = today;
+         loadProducts();
+    </script>
+</body>
+</html>
